@@ -4,75 +4,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JavaScript Calculator Website: a basic and scientific calculator in plain HTML, CSS and JavaScript.">
     <link rel="stylesheet" href="./src/css/styles.css">
     <link rel="icon" href="favicon.ico">
-    <title>Calculator</title>
+    <title>JavaScript Calculator Website</title>
 </head>
 
 <body>
-    <div class="calculator">
-        <input type="text" id="display" class="display" disabled>
-        <div class="rever-flex">
-            <div class="reverse">
-                <button onclick="appendToDisplay('o_b')" class="Btn-rvs">(</button>
-                <button onclick="appendToDisplay('c_b')" class="Btn-rvs">)</button>
-                <button onclick="appendToDisplay('')" class="Btn-rvs">mc</button>
-                <button onclick="appendToDisplay('')" class="Btn-rvs">m+</button>
-                <button onclick="appendToDisplay('')" class="Btn-rvs">m-</button>
-                <button onclick="appendToDisplay('')" class="Btn-rvs">mr</button>
-                <button onclick="appendToDisplay('')" class="Btn-rvs">2nd</button>
-                <button onclick="appendToDisplay('^2')" class="Btn-rvs">x&#178;</button>
-                <button onclick="appendToDisplay('^3')" class="Btn-rvs">x&#179;</button>
-                <button onclick="appendToDisplay('^')" class="Btn-rvs">x<sup>y</sup></button>
-                <button onclick="appendToDisplay('e^')" class="Btn-rvs">e<sup>x</sup></button>
-                <button onclick="appendToDisplay('10^')" class="Btn-rvs">10<sup>x</sup></button>
-                <button onclick="appendToDisplay('1/')" class="Btn-rvs">1/x</button>
-                <button onclick="appendToDisplay('sqrt')" class="Btn-rvs">&#8730;x</button>
-                <button onclick="appendToDisplay('cbrt')" class="Btn-rvs">&#8731;x</button>
-                <button onclick="appendToDisplay('abs')" class="Btn-rvs">|x|</button>
-                <button onclick="appendToDisplay('ln')" class="Btn-rvs">ln</button>
-                <button onclick="appendToDisplay('log10')" class="Btn-rvs">log<sub>10</sub></button>
-                <button onclick="Factorial()" class="Btn-rvs">x!</button>
-                <button onclick="appendToDisplay('sin')" class="Btn-rvs">sin</button>
-                <button onclick="appendToDisplay('cos')" class="Btn-rvs">cos</button>
-                <button onclick="appendToDisplay('tan')" class="Btn-rvs">tan</button>
-                <button onclick="appendToDisplay('e')" class="Btn-rvs">e</button>
-                <button onclick="appendToDisplay('EE')" class="Btn-rvs">EE</button>
-                <button onclick="appendToDisplay('')" class="Btn-rvs">Rad</button>
-                <button onclick="appendToDisplay('sih')" class="Btn-rvs">sinh</button>
-                <button onclick="appendToDisplay('coh')" class="Btn-rvs">cosh</button>
-                <button onclick="appendToDisplay('tah')" class="Btn-rvs">tanh</button>
-                <button onclick="appendToDisplay('π')" class="Btn-rvs">&pi;</button>
-                <button onclick="Rand()" class="Btn-rvs">Rand</button>
+    <main class="calculator">
+        <div class="screen">
+            <div class="indicators" aria-hidden="true">
+                <span id="angle-indicator">Deg</span>
+                <span id="memory-indicator" hidden>M</span>
             </div>
-            <div class="buttons">
-                <button onclick="clearDisplay()" class="Btn-clr1" style="font-size: 25px;">AC</button>
-                <button onclick="appendToDisplay('*(-1)'), calculateResult()" class="Btn-clr1">+&#8725;-</button>
-                <button onclick="appendToDisplay('%')" class="Btn-clr1">%</button>
-                <button onclick="appendToDisplay('/')" class="Btn-clr3">&divide;</button>
-                <button onclick="appendToDisplay('7')" class="Btn-clr2">7</button>
-                <button onclick="appendToDisplay('8')" class="Btn-clr2">8</button>
-                <button onclick="appendToDisplay('9')" class="Btn-clr2">9</button>
-                <button onclick="appendToDisplay('*')" class="Btn-clr3">&times;</button>
-                <button onclick="appendToDisplay('4')" class="Btn-clr2">4</button>
-                <button onclick="appendToDisplay('5')" class="Btn-clr2">5</button>
-                <button onclick="appendToDisplay('6')" class="Btn-clr2">6</button>
-                <button onclick="appendToDisplay('-')" class="Btn-clr3">&minus;</button>
-                <button onclick="appendToDisplay('1')" class="Btn-clr2">1</button>
-                <button onclick="appendToDisplay('2')" class="Btn-clr2">2</button>
-                <button onclick="appendToDisplay('3')" class="Btn-clr2">3</button>
-                <button onclick="appendToDisplay('+')" class="Btn-clr3">&plus;</button>
-                <button onclick="appendToDisplay('0')" class="Btn-clr2 btn0">0</button>
-                <button onclick="appendToDisplay('.')" class="Btn-clr2">
-                    <div class="point"></div>
-                </button>
-                <button onclick="calculateResult()" class="Btn-clr3">=</button>
+            <input type="text" id="display" class="display" readonly tabindex="-1" aria-label="Display" aria-live="polite" value="0">
+        </div>
+        <div class="keypad">
+            <div class="scientific">
+                <button type="button" data-insert="(" class="btn-sci">(</button>
+                <button type="button" data-insert=")" class="btn-sci">)</button>
+                <button type="button" data-action="memory-clear" class="btn-sci">mc</button>
+                <button type="button" data-action="memory-add" class="btn-sci">m+</button>
+                <button type="button" data-action="memory-subtract" class="btn-sci">m-</button>
+                <button type="button" data-action="memory-recall" class="btn-sci">mr</button>
+                <button type="button" data-action="second" id="second-key" class="btn-sci" aria-pressed="false">2nd</button>
+                <button type="button" data-insert="^2" class="btn-sci">x&#178;</button>
+                <button type="button" data-insert="^3" class="btn-sci">x&#179;</button>
+                <button type="button" data-insert="^" class="btn-sci">x<sup>y</sup></button>
+                <button type="button" data-insert="e^" data-second="2^" data-second-label="2<sup>x</sup>" class="btn-sci">e<sup>x</sup></button>
+                <button type="button" data-insert="10^" class="btn-sci">10<sup>x</sup></button>
+                <button type="button" data-action="reciprocal" class="btn-sci">1/x</button>
+                <button type="button" data-insert="√(" class="btn-sci">&#8730;x</button>
+                <button type="button" data-insert="∛(" class="btn-sci">&#8731;x</button>
+                <button type="button" data-insert="abs(" class="btn-sci">|x|</button>
+                <button type="button" data-insert="ln(" data-second="log₂(" data-second-label="log<sub>2</sub>" class="btn-sci">ln</button>
+                <button type="button" data-insert="log(" class="btn-sci">log<sub>10</sub></button>
+                <button type="button" data-insert="!" class="btn-sci">x!</button>
+                <button type="button" data-insert="sin(" data-second="sin⁻¹(" data-second-label="sin<sup>-1</sup>" class="btn-sci">sin</button>
+                <button type="button" data-insert="cos(" data-second="cos⁻¹(" data-second-label="cos<sup>-1</sup>" class="btn-sci">cos</button>
+                <button type="button" data-insert="tan(" data-second="tan⁻¹(" data-second-label="tan<sup>-1</sup>" class="btn-sci">tan</button>
+                <button type="button" data-insert="e" class="btn-sci">e</button>
+                <button type="button" data-insert="E" class="btn-sci">EE</button>
+                <button type="button" data-action="angle" id="angle-key" class="btn-sci">Rad</button>
+                <button type="button" data-insert="sinh(" data-second="sinh⁻¹(" data-second-label="sinh<sup>-1</sup>" class="btn-sci">sinh</button>
+                <button type="button" data-insert="cosh(" data-second="cosh⁻¹(" data-second-label="cosh<sup>-1</sup>" class="btn-sci">cosh</button>
+                <button type="button" data-insert="tanh(" data-second="tanh⁻¹(" data-second-label="tanh<sup>-1</sup>" class="btn-sci">tanh</button>
+                <button type="button" data-insert="π" class="btn-sci">&pi;</button>
+                <button type="button" data-action="random" class="btn-sci">Rand</button>
+            </div>
+            <div class="basic">
+                <button type="button" data-action="clear" id="clear-key" class="btn-func">AC</button>
+                <button type="button" data-action="negate" class="btn-func" aria-label="Change sign">+&#8725;-</button>
+                <button type="button" data-insert="%" class="btn-func">%</button>
+                <button type="button" data-insert="÷" class="btn-op" aria-label="Divide">&divide;</button>
+                <button type="button" data-insert="7" class="btn-digit">7</button>
+                <button type="button" data-insert="8" class="btn-digit">8</button>
+                <button type="button" data-insert="9" class="btn-digit">9</button>
+                <button type="button" data-insert="×" class="btn-op" aria-label="Multiply">&times;</button>
+                <button type="button" data-insert="4" class="btn-digit">4</button>
+                <button type="button" data-insert="5" class="btn-digit">5</button>
+                <button type="button" data-insert="6" class="btn-digit">6</button>
+                <button type="button" data-insert="-" class="btn-op" aria-label="Subtract">&minus;</button>
+                <button type="button" data-insert="1" class="btn-digit">1</button>
+                <button type="button" data-insert="2" class="btn-digit">2</button>
+                <button type="button" data-insert="3" class="btn-digit">3</button>
+                <button type="button" data-insert="+" class="btn-op" aria-label="Add">&plus;</button>
+                <button type="button" data-insert="0" class="btn-digit btn-zero">0</button>
+                <button type="button" data-insert="." class="btn-digit" aria-label="Decimal point">.</button>
+                <button type="button" data-action="equals" class="btn-op" aria-label="Equals">=</button>
             </div>
         </div>
-    </div>
+    </main>
     <script src="./src/js/script.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.1.0/math.js"></script>
-
 </body>
 
 </html>
